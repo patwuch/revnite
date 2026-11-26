@@ -11,7 +11,7 @@
 #' md <- resourceMetadata()
 #' md[, c("Title", "RDataClass", "RDataPath")]
 resourceMetadata <- function() {
-    fl <- system.file("extdata", "metadata.csv", package = "myDataPkg",
+    fl <- system.file("extdata", "metadata.csv", package = "revnite",
                       mustWork = TRUE)
     utils::read.csv(fl, stringsAsFactors = FALSE)
 }

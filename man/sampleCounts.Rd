@@ -19,7 +19,12 @@ Convenience accessor for the counts resource. Downloads on first use
 (unless a local data folder is set) and is cached afterwards.
 }
 \examples{
-\dontrun{
+## Offline demo using a temporary local folder; see getResource().
+dir <- tempfile()
+dir.create(dir)
+saveRDS(exampleCounts(), file.path(dir, "sampleCounts_v1.rds"))
+old <- options(revnite.data_dir = dir)
 se <- sampleCounts()
-}
+dim(se)
+options(old)
 }

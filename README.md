@@ -1,15 +1,12 @@
-# myDataPkg
+# revnite
 
 Template for a Bioconductor data package whose data live outside git:
 developed against a local (OneDrive-synced) folder, published on Zenodo,
 and finally served through ExperimentHub, **without changing the functions
 users call**.
 
-> To adapt: rename `myDataPkg` everywhere
-> (`git grep -l myDataPkg | xargs sed -i 's/myDataPkg/YourName/g; s/MYDATAPKG_/YOURNAME_/g'`,
-> then rename `R/myDataPkg-package.R` and `vignettes/myDataPkg.Rmd`), and
-> replace the `YOUR-USER` / `First Last` placeholders in `DESCRIPTION` and
-> `inst/scripts/make-metadata.R`.
+> Still to fill in: `DataProvider` ("YOUR LAB") in
+> `inst/scripts/make-metadata.R`, and the Zenodo record id once published.
 
 ## Layout
 
@@ -33,24 +30,24 @@ tiny example.
 
 | Phase | Data source | How to switch |
 |---|---|---|
-| 1. Develop | local folder, e.g. OneDrive | `export MYDATAPKG_DATA_DIR=~/OneDrive/myproject/processed` |
-| 2. Zenodo | download + cache (BiocFileCache), md5-checked | set the record id in `make-metadata.R`, re-run it; unset `MYDATAPKG_DATA_DIR` |
-| 3. ExperimentHub | Bioconductor Hub | after acceptance: `options(myDataPkg.backend = "hub")`, then make `"hub"` the default in `dataBackend()` and move ExperimentHub to Imports |
+| 1. Develop | local folder, e.g. OneDrive | `export REVNITE_DATA_DIR=~/OneDrive/myproject/processed` |
+| 2. Zenodo | download + cache (BiocFileCache), md5-checked | set the record id in `make-metadata.R`, re-run it; unset `REVNITE_DATA_DIR` |
+| 3. ExperimentHub | Bioconductor Hub | after acceptance: `options(revnite.backend = "hub")`, then make `"hub"` the default in `dataBackend()` and move ExperimentHub to Imports |
 
 ## Workflow
 
 ```sh
 # 1. build resources from raw data (both folders stay out of git)
-MYDATAPKG_RAW_DIR=~/OneDrive/myproject/raw \
-MYDATAPKG_DATA_DIR=~/OneDrive/myproject/processed \
+REVNITE_RAW_DIR=~/OneDrive/myproject/raw \
+REVNITE_DATA_DIR=~/OneDrive/myproject/processed \
 Rscript inst/scripts/make-data.R
 
 # 2. write the manifest with checksums
-MYDATAPKG_DATA_DIR=~/OneDrive/myproject/processed \
+REVNITE_DATA_DIR=~/OneDrive/myproject/processed \
 Rscript inst/scripts/make-metadata.R
 
 # 3. check the package
-R CMD build . && R CMD check myDataPkg_*.tar.gz
+R CMD build . && R CMD check revnite_*.tar.gz
 ```
 
 Then:
@@ -67,5 +64,5 @@ Then:
 ## Install (development)
 
 ```r
-BiocManager::install("YOUR-USER/myDataPkg")
+BiocManager::install("patwuch/revnite")
 ```

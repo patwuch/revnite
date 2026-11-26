@@ -1,4 +1,4 @@
 library(testthat)
-library(myDataPkg)
+library(revnite)
 
-test_check("myDataPkg")
+test_check("revnite")

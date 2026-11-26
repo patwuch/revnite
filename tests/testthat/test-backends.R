@@ -8,7 +8,7 @@ test_that("local backend reads from the data folder", {
     dir <- new_tempdir()
     saveRDS(exampleCounts(), file.path(dir, "sampleCounts_v1.rds"))
     writeLines("sample\tcondition", file.path(dir, "sampleAnnotation_v1.tsv"))
-    old <- options(myDataPkg.data_dir = dir)
+    old <- options(revnite.data_dir = dir)
     on.exit(options(old), add = TRUE)
 
     expect_equal(dataBackend(), "local")
@@ -17,17 +17,17 @@ test_that("local backend reads from the data folder", {
 })
 
 test_that("missing local file gives an actionable error", {
-    old <- options(myDataPkg.data_dir = new_tempdir())
+    old <- options(revnite.data_dir = new_tempdir())
     on.exit(options(old), add = TRUE)
     expect_error(sampleCounts(), "not found in local data folder")
 })
 
 test_that("unpublished resources fail clearly on the url backend", {
-    old <- options(myDataPkg.data_dir = "", myDataPkg.backend = "url")
+    old <- options(revnite.data_dir = "", revnite.backend = "url")
     on.exit(options(old), add = TRUE)
-    old_env <- Sys.getenv("MYDATAPKG_DATA_DIR")
-    Sys.setenv(MYDATAPKG_DATA_DIR = "")
-    on.exit(Sys.setenv(MYDATAPKG_DATA_DIR = old_env), add = TRUE)
+    old_env <- Sys.getenv("REVNITE_DATA_DIR")
+    Sys.setenv(REVNITE_DATA_DIR = "")
+    on.exit(Sys.setenv(REVNITE_DATA_DIR = old_env), add = TRUE)
     skip_if_not(grepl("XXXXXXX", .record("sampleCounts_v1")$RDataPath))
     expect_error(sampleCounts(), "not published yet")
 })

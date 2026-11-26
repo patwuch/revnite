@@ -1,12 +1,12 @@
 ---
-title: "Using myDataPkg"
-author: "First Last"
+title: "Using revnite"
+author: "patwuch"
 date: "`r Sys.Date()`"
 output:
   BiocStyle::html_document:
     toc: true
 vignette: >
-  %\VignetteIndexEntry{Using myDataPkg}
+  %\VignetteIndexEntry{Using revnite}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -17,7 +17,7 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 
 # Overview
 
-`myDataPkg` provides processed datasets as standard Bioconductor objects.
+`revnite` provides processed datasets as standard Bioconductor objects.
 The package itself is small: it holds documentation, a manifest of the
 available resources, and a tiny example. The full resources are downloaded
 the first time you ask for them and cached locally after that.
@@ -27,13 +27,13 @@ the first time you ask for them and cached locally after that.
 ```{r install, eval = FALSE}
 if (!require("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
-BiocManager::install("myDataPkg")
+BiocManager::install("revnite")
 ```
 
 # What is available
 
 ```{r list}
-library(myDataPkg)
+library(revnite)
 listResources()
 resourceMetadata()[, c("Title", "RDataClass", "Description")]
 ```
@@ -69,8 +69,8 @@ If you have a local copy of the resource files, point the package to them
 and nothing will be downloaded:
 
 ```{r local, eval = FALSE}
-options(myDataPkg.data_dir = "~/path/to/processed")
-# or, outside R: export MYDATAPKG_DATA_DIR=~/path/to/processed
+options(revnite.data_dir = "~/path/to/processed")
+# or, outside R: export REVNITE_DATA_DIR=~/path/to/processed
 ```
 
 # Reproducibility
@@ -80,7 +80,7 @@ an analysis that names a version keeps returning the same data. The scripts
 that create every resource are in the package:
 
 ```{r scripts}
-list.files(system.file("scripts", package = "myDataPkg"))
+list.files(system.file("scripts", package = "revnite"))
 ```
 
 # Session info

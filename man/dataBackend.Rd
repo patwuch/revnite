@@ -2,7 +2,7 @@
 % Please edit documentation in R/data_location.R
 \name{dataBackend}
 \alias{dataBackend}
-\title{Where does myDataPkg get its data from?}
+\title{Where does revnite get its data from?}
 \usage{
 dataBackend()
 }
@@ -12,9 +12,9 @@ One of \code{"local"}, \code{"url"} or \code{"hub"}.
 \description{
 The data source is chosen in this order:
 \enumerate{
-\item If a local data folder is set via \code{options(myDataPkg.data_dir = ...)} or
-the \code{MYDATAPKG_DATA_DIR} environment variable, files are read from there.
-\item Otherwise \code{getOption("myDataPkg.backend", "url")} decides between
+\item If a local data folder is set via \code{options(revnite.data_dir = ...)} or
+the \code{REVNITE_DATA_DIR} environment variable, files are read from there.
+\item Otherwise \code{getOption("revnite.backend", "url")} decides between
 \code{"url"} (download from the location in \code{metadata.csv}, e.g. Zenodo, and
 cache with BiocFileCache) and \code{"hub"} (Bioconductor ExperimentHub).
 }

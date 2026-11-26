@@ -5,14 +5,14 @@
 ## column is used by this package to verify downloads (the Hub ignores it).
 ##
 ## Run after make-data.R, from the package root:
-##   MYDATAPKG_DATA_DIR=~/OneDrive/myproject/processed \
+##   REVNITE_DATA_DIR=~/OneDrive/myproject/processed \
 ##   Rscript inst/scripts/make-metadata.R
 ##
 ## Before submitting to Bioconductor, validate with:
 ##   ExperimentHubData::makeExperimentHubMetadata(".", "metadata.csv")
 
-data_dir <- Sys.getenv("MYDATAPKG_DATA_DIR", "")
-if (!nzchar(data_dir)) stop("set MYDATAPKG_DATA_DIR")
+data_dir <- Sys.getenv("REVNITE_DATA_DIR", "")
+if (!nzchar(data_dir)) stop("set REVNITE_DATA_DIR")
 
 ## Replace XXXXXXX with your Zenodo record id once it is published.
 ## (Rehearse on https://sandbox.zenodo.org first.)
@@ -31,18 +31,18 @@ meta <- data.frame(
     BiocVersion = "3.25",
     Genome = NA_character_,
     SourceType = c("CSV", "CSV"),
-    SourceUrl = "https://github.com/YOUR-USER/myDataPkg",
+    SourceUrl = "https://github.com/patwuch/revnite",
     SourceVersion = "v1",
     Species = "Homo sapiens",
     TaxonomyId = 9606,
     Coordinate_1_based = NA,
     DataProvider = "YOUR LAB",
-    Maintainer = "First Last <first.last@example.org>",
+    Maintainer = "patwuch <pwalfa1208@gmail.com>",
     RDataClass = c("SummarizedExperiment", "character"),
     DispatchClass = c("Rds", "FilePath"),
     Location_Prefix = "https://zenodo.org/",
     RDataPath = paste0("records/", zenodo_record, "/files/", files),
-    Tags = "myDataPkg:simulated:template",
+    Tags = "revnite:simulated:template",
     md5 = md5,
     stringsAsFactors = FALSE
 )

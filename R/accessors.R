@@ -9,9 +9,15 @@
 #'   for resources with `DispatchClass` `"FilePath"`.
 #' @export
 #' @examples
-#' \dontrun{
+#' ## Offline demo: serve the bundled example from a temporary local folder.
+#' ## With real data, just call getResource("sampleCounts_v1").
+#' dir <- tempfile()
+#' dir.create(dir)
+#' saveRDS(exampleCounts(), file.path(dir, "sampleCounts_v1.rds"))
+#' old <- options(revnite.data_dir = dir)
 #' se <- getResource("sampleCounts_v1")
-#' }
+#' se
+#' options(old)
 getResource <- function(title) {
     .fetch(.record(title))
 }
@@ -27,9 +33,14 @@ getResource <- function(title) {
 #'   annotation in `colData()`.
 #' @export
 #' @examples
-#' \dontrun{
+#' ## Offline demo using a temporary local folder; see getResource().
+#' dir <- tempfile()
+#' dir.create(dir)
+#' saveRDS(exampleCounts(), file.path(dir, "sampleCounts_v1.rds"))
+#' old <- options(revnite.data_dir = dir)
 #' se <- sampleCounts()
-#' }
+#' dim(se)
+#' options(old)
 sampleCounts <- function(version = "v1") {
     getResource(paste0("sampleCounts_", version))
 }
@@ -47,5 +58,5 @@ sampleCounts <- function(version = "v1") {
 #' table(se$condition)
 exampleCounts <- function() {
     readRDS(system.file("extdata", "example_small.rds",
-                        package = "myDataPkg", mustWork = TRUE))
+                        package = "revnite", mustWork = TRUE))
 }

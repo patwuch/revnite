@@ -19,7 +19,13 @@ the file comes from (local folder, Zenodo download, or ExperimentHub) is
 decided by \code{\link[=dataBackend]{dataBackend()}}; the result is the same object in every case.
 }
 \examples{
-\dontrun{
+## Offline demo: serve the bundled example from a temporary local folder.
+## With real data, just call getResource("sampleCounts_v1").
+dir <- tempfile()
+dir.create(dir)
+saveRDS(exampleCounts(), file.path(dir, "sampleCounts_v1.rds"))
+old <- options(revnite.data_dir = dir)
 se <- getResource("sampleCounts_v1")
-}
+se
+options(old)
 }
