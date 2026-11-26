@@ -1,0 +1,6 @@
+^\.github$
+^README\.md$
+^data-raw$
+^processed$
+^.*\.Rproj$
+^\.Rproj\.user$

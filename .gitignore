@@ -1,0 +1,29 @@
+# --- data never goes into git ---------------------------------------------
+data-raw/
+processed/
+*.rds
+*.rda
+*.RData
+*.h5
+*.hdf5
+*.h5ad
+*.mtx
+*.mtx.gz
+*.bam
+*.fastq*
+*.zip
+*.tar.gz
+# ...except the tiny in-package example
+!inst/extdata/example_small.rds
+
+# --- R / build artefacts --------------------------------------------------
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck/
+inst/doc/
+vignettes/*.html
+vignettes/*_cache/
+vignettes/*_files/
+.DS_Store

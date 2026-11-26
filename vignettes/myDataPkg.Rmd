@@ -1,0 +1,90 @@
+---
+title: "Using myDataPkg"
+author: "First Last"
+date: "`r Sys.Date()`"
+output:
+  BiocStyle::html_document:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Using myDataPkg}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+# Overview
+
+`myDataPkg` provides processed datasets as standard Bioconductor objects.
+The package itself is small: it holds documentation, a manifest of the
+available resources, and a tiny example. The full resources are downloaded
+the first time you ask for them and cached locally after that.
+
+# Installation
+
+```{r install, eval = FALSE}
+if (!require("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install("myDataPkg")
+```
+
+# What is available
+
+```{r list}
+library(myDataPkg)
+listResources()
+resourceMetadata()[, c("Title", "RDataClass", "Description")]
+```
+
+# A quick look without downloading
+
+`exampleCounts()` returns a small subset that ships with the package, which
+is enough to explore the structure of the data.
+
+```{r example}
+se <- exampleCounts()
+se
+colData(se)
+assay(se, "counts")[1:5, ]
+```
+
+# Loading the full data
+
+```{r full, eval = FALSE}
+se <- sampleCounts()            # latest documented version, "v1"
+se <- sampleCounts("v1")        # pin a version for reproducibility
+tsv <- getResource("sampleAnnotation_v1")   # returns a local file path
+read.delim(tsv)
+```
+
+# Where the data come from
+
+```{r backend}
+dataBackend()
+```
+
+If you have a local copy of the resource files, point the package to them
+and nothing will be downloaded:
+
+```{r local, eval = FALSE}
+options(myDataPkg.data_dir = "~/path/to/processed")
+# or, outside R: export MYDATAPKG_DATA_DIR=~/path/to/processed
+```
+
+# Reproducibility
+
+Resources are versioned (`_v1`, `_v2`, ...). Old versions stay available, so
+an analysis that names a version keeps returning the same data. The scripts
+that create every resource are in the package:
+
+```{r scripts}
+list.files(system.file("scripts", package = "myDataPkg"))
+```
+
+# Session info
+
+```{r session}
+sessionInfo()
+```
